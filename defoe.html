@@ -127,13 +127,23 @@
     </nav>
 
     <!-- Book Hero -->
-    <header class="book-hero pt-48 pb-28 border-b border-white/10 relative overflow-hidden">
-        <div class="aurora-glow"></div>
+    <header class="book-hero pt-48 pb-28 border-b border-white/10 relative" style="z-index: 20; overflow: visible;">
+        <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none;"><div class="aurora-glow"></div></div>
         <div class="container relative z-10">
             <div class="grid lg:grid-cols-12 gap-16 items-center">
-                <!-- Cover Image -->
-                <div class="lg:col-span-5 flex justify-center fade-in">
+                <!-- Cover Image + Sample Link -->
+                <div class="lg:col-span-5 fade-in" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
                     <img src="/assets/images/defoepng.png" alt="The Storm" class="max-w-full h-auto max-h-[500px] object-contain shadow-deep hover:scale-105 transition-transform duration-500">
+                    <a href="#preview"
+                       onclick="posthog.capture('Defoe Preview Clicked', { book: 'Defoe - The Storm', source: 'Cover Sample Link' });"
+                       style="display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.5rem; padding: 0.5rem 1.25rem; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 9999px; color: rgba(255, 255, 255, 0.85); font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 1rem; letter-spacing: 0.02em; text-decoration: none; transition: border-color 0.2s, color 0.2s, background-color 0.2s;"
+                       onmouseover="this.style.borderColor='#C5A059'; this.style.color='#FFFFFF'; this.style.backgroundColor='rgba(197, 160, 89, 0.08)';"
+                       onmouseout="this.style.borderColor='rgba(255, 255, 255, 0.22)'; this.style.color='rgba(255, 255, 255, 0.85)'; this.style.backgroundColor='transparent';">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="#C5A059" stroke-width="1.6" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                        </svg>
+                        <span>Read Sample Pages</span>
+                    </a>
                 </div>
                 
                 <!-- Book Info -->
@@ -147,32 +157,38 @@
                     <p class="text-lg text-white/70 font-light leading-relaxed mb-10 max-w-2xl">
                         Daniel Defoe delivers a terrifyingly vivid chronicle of the Great Storm of 1703—one of the earliest masterpieces of English disaster journalism.</p>
                     
-                    <div class="flex flex-col gap-4 items-start">
-                        <div class="flex flex-wrap gap-3">
-                            <a href="https://buy.stripe.com/8x2cN51OOa9lfV7cPR4Ja02"
-                                target="_blank"
+                    <div class="flex flex-col gap-3 items-start">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a id="paperback-buy-btn"
+                                href="https://buy.bookvault.app/bckTS9c9T5"
+                                target="_blank" rel="noopener noreferrer"
                                 class="bg-gold text-midnight px-6 py-3.5 sans-label font-bold hover:bg-gold-light transition-all uppercase tracking-widest text-xs h-[48px] flex items-center shadow-md">
-                                USA - $19.99 (Free Shipping)
+                                Buy Paperback &mdash; $15.99
                             </a>
-                            <a href="https://shop.bookvault.app/product/the-storm-2/"
-                                target="_blank"
+                            <a href="https://payhip.com/buy?link=kF4nc"
+                                target="_blank" rel="noopener noreferrer"
                                 class="border border-gold/80 text-gold px-6 py-3.5 sans-label font-semibold hover:bg-gold hover:text-midnight transition-all uppercase tracking-widest text-xs h-[48px] flex items-center">
-                                Paperback (UK & International)
+                                Ebook ($3.99)
                             </a>
                         </div>
-                         <a href="https://payhip.com/buy?link=kF4nc"
-                                target="_blank"
-                               class="border border-gold/80 text-gold px-6 py-3.5 sans-label font-semibold hover:bg-gold hover:text-midnight transition-all uppercase tracking-widest text-xs h-[48px] flex items-center">
-                                Ebook ($3.99)
-                        </a>
-                        <a href="#preview" 
-                           onclick="posthog.capture('Defoe Preview Clicked', { book: 'Defoe - The Storm', source: 'Hero Button' });"
-                           class="inline-flex items-center gap-2 text-white/60 hover:text-white sans-label text-xs uppercase tracking-widest transition-colors py-1 border-b border-white/20 hover:border-white mt-1">
-                            <span>Read Preview</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </a>
+                        <div id="region-picker" style="position: relative; display: inline-block; margin-top: 0.25rem;">
+                            <button id="region-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"
+                                style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.38rem 0.8rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 4px; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); cursor: pointer; transition: border-color 0.2s, background-color 0.2s;">
+                                <span>Ship to:</span>
+                                <span id="region-current" style="color: #E8D5B0; font-weight: 600;">USA (USD)</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="#C5A059" stroke-width="2.2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <ul id="region-menu" role="listbox" hidden
+                                style="position: absolute; left: 0; top: calc(100% + 6px); min-width: 215px; background: #10131A; border: 1px solid rgba(197, 160, 89, 0.35); border-radius: 6px; padding: 0.35rem 0; margin: 0; list-style: none; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); z-index: 50;">
+                                <li><button type="button" data-region="usd" role="option" style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.9rem; background: transparent; border: none; color: #F4F1EA; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.04em; cursor: pointer; text-align: left;"><span>USA (USD)</span><span style="color: #C5A059; font-weight: 600;">$15.99</span></button></li>
+                                <li><button type="button" data-region="gbp" role="option" style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.9rem; background: transparent; border: none; color: #F4F1EA; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.04em; cursor: pointer; text-align: left;"><span>UK (GBP)</span><span style="color: #C5A059; font-weight: 600;">&pound;11.99</span></button></li>
+                                <li><button type="button" data-region="eur" role="option" style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.9rem; background: transparent; border: none; color: #F4F1EA; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.04em; cursor: pointer; text-align: left;"><span>Europe (EUR)</span><span style="color: #C5A059; font-weight: 600;">&euro;13.99</span></button></li>
+                                <li><button type="button" data-region="cad" role="option" style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.9rem; background: transparent; border: none; color: #F4F1EA; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.04em; cursor: pointer; text-align: left;"><span>Canada (CAD)</span><span style="color: #C5A059; font-weight: 600;">CA$19.99</span></button></li>
+                                <li><button type="button" data-region="aud" role="option" style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.9rem; background: transparent; border: none; color: #F4F1EA; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.04em; cursor: pointer; text-align: left;"><span>Australia (AUD)</span><span style="color: #C5A059; font-weight: 600;">A$22.99</span></button></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -223,7 +239,7 @@
                 </ul>
 
                 <div class="mt-6 rounded-md bg-slate/5 p-3 text-xs leading-relaxed text-slate/80">
-                    <p><strong>Note on Shipping:</strong> Each copy is carefully printed to order. Free U.S. shipping (approx. 10-19 business days total). For UK &amp; international readers, please order via <a href="https://shop.bookvault.app/product/the-storm-2/" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold font-medium">Bookvault Shop</a>.</p>
+                    <p><strong>Note on Shipping:</strong> Printed to order and fulfilled locally via Bookvault (shipping calculated at checkout). Select your region above for local currency checkout, or visit <a href="https://shop.bookvault.app/product/the-storm-2/" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold font-medium">Bookvault Shop</a>.</p>
                 </div><div class="mt-8 pt-6 border-t border-slate/10">
     <h4 class="sans-label text-slate mb-6">
         Digital Edition
@@ -351,6 +367,90 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            const regions = {
+                usd: { label: 'USA (USD)', price: '$15.99', url: 'https://buy.bookvault.app/bckTS9c9T5' },
+                gbp: { label: 'UK (GBP)', price: '£11.99', url: 'https://buy.bookvault.app/NzmmxbHvZq' },
+                eur: { label: 'Europe (EUR)', price: '€13.99', url: 'https://buy.bookvault.app/YXpryTTkcm' },
+                cad: { label: 'Canada (CAD)', price: 'CA$19.99', url: 'https://buy.bookvault.app/z7YpRhhkqT' },
+                aud: { label: 'Australia (AUD)', price: 'A$22.99', url: 'https://buy.bookvault.app/H9ssBRbwnK' }
+            };
+            const picker = document.getElementById('region-picker');
+            const trigger = document.getElementById('region-trigger');
+            const currentEl = document.getElementById('region-current');
+            const menu = document.getElementById('region-menu');
+            const buyBtn = document.getElementById('paperback-buy-btn');
+            if (!picker || !trigger || !currentEl || !menu || !buyBtn) return;
+
+            const options = menu.querySelectorAll('[data-region]');
+
+            function applyRegion(key) {
+                const k = key in regions ? key : 'usd';
+                const r = regions[k];
+                currentEl.textContent = r.label;
+                buyBtn.href = r.url;
+                buyBtn.textContent = 'Buy Paperback — ' + r.price;
+                options.forEach(function (opt) {
+                    const active = opt.dataset.region === k;
+                    opt.style.backgroundColor = active ? 'rgba(197, 160, 89, 0.14)' : 'transparent';
+                    opt.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+            }
+
+            function closeMenu() {
+                menu.hidden = true;
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+
+            trigger.addEventListener('click', function () {
+                const open = !menu.hidden;
+                menu.hidden = open;
+                trigger.setAttribute('aria-expanded', open ? 'false' : 'true');
+            });
+
+            options.forEach(function (opt) {
+                opt.addEventListener('mouseenter', function () {
+                    if (opt.getAttribute('aria-selected') !== 'true') {
+                        opt.style.backgroundColor = 'rgba(255, 255, 255, 0.06)';
+                    }
+                });
+                opt.addEventListener('mouseleave', function () {
+                    opt.style.backgroundColor = opt.getAttribute('aria-selected') === 'true' ? 'rgba(197, 160, 89, 0.14)' : 'transparent';
+                });
+                opt.addEventListener('click', function () {
+                    applyRegion(opt.dataset.region);
+                    closeMenu();
+                });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!picker.contains(e.target)) closeMenu();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeMenu();
+            });
+
+            try {
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                const lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+                if (lang === 'en-gb' || tz === 'Europe/London') {
+                    applyRegion('gbp');
+                } else if (lang === 'en-au' || tz.startsWith('Australia/')) {
+                    applyRegion('aud');
+                } else if (lang === 'en-ca' || lang === 'fr-ca' || /Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Montreal|St_Johns|Regina/.test(tz)) {
+                    applyRegion('cad');
+                } else if (tz.startsWith('Europe/') || /^(de|fr|es|it|nl|pt|pl|sv|da|fi|no|el|cs|hu|ro|bg|hr|sk|sl|et|lv|lt)(-|$)/.test(lang)) {
+                    applyRegion('eur');
+                } else {
+                    applyRegion('usd');
+                }
+            } catch (e) {
+                applyRegion('usd');
+            }
+        })();
+    </script>
 
     <script src="/assets/js/main.js?v=1.1"></script>
 
