@@ -34,7 +34,7 @@
     <style>
         .book-hero {
             background-color: var(--slate);
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            background-image: url('/assets/images/paper-fibers.png');
             background-blend-mode: overlay;
         }
     </style>
@@ -63,6 +63,40 @@
                 m.parentNode.insertBefore(a, m)
             })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
         sender('126597960c7056')
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "A Book for Boys and Girls",
+  "author": {
+    "@type": "Person",
+    "name": "John Bunyan"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "North Pass Press"
+  },
+  "url": "https://northpass.press/bunyan",
+  "image": "https://northpass.press/assets/images/bunyanimg.png",
+  "description": "John Bunyan’s A Book for Boys and Girls (1686): 74 illustrated spiritual emblems for young readers in a newly typeset North Pass Press edition.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "17.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://northpass.press/bunyan"
+    },
+    {
+      "@type": "Offer",
+      "price": "2.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://northpass.press/bunyan"
+    }
+  ]
+}
     </script>
 </head>
 
@@ -169,18 +203,18 @@
 
                     <div class="flex flex-col gap-4 items-start">
                         <div class="flex flex-wrap gap-3">
-                            <a href="https://buy.stripe.com/dRmfZh510bdpdMZdTV4Ja01" target="_blank"
+                            <a href="https://buy.stripe.com/dRmfZh510bdpdMZdTV4Ja01" target="_blank" rel="noopener noreferrer"
                                 class="bg-gold text-midnight px-6 py-3.5 sans-label font-bold hover:bg-gold-light transition-all uppercase tracking-widest text-xs h-[48px] flex items-center shadow-md">
                                 USA - $17.99 (Free Shipping)
                             </a>
                             <a href="https://shop.bookvault.app/cart/?add-to-cart=192831"
-                                target="_blank"
+                                target="_blank" rel="noopener noreferrer"
                                 class="border border-gold/80 text-gold px-6 py-3.5 sans-label font-semibold hover:bg-gold hover:text-midnight transition-all uppercase tracking-widest text-xs h-[48px] flex items-center">
                                 UK & International 
                             </a>
                         </div>
                         <a href="https://payhip.com/buy?link=CXwVu"
-                                target="_blank"
+                                target="_blank" rel="noopener noreferrer"
                                 class="bg-gold text-midnight px-6 py-3.5 sans-label font-bold hover:bg-gold-light transition-all uppercase tracking-widest text-xs h-[48px] flex items-center shadow-md">
                                 Ebook ($2.99)
                         </a>
@@ -258,7 +292,7 @@
                 <div class="mt-6 rounded-md bg-slate/5 p-3 text-xs leading-relaxed text-slate/80">
                     <p><strong>Note on Shipping:</strong> Each copy is carefully printed to order. Please allow
                         <strong>3-5 business days</strong> for printing plus <strong>7-14 business days</strong> for
-                        free standard delivery (approx. 10-19 business days total). For UK & international readers, please order via <a href="https://shop.bookvault.app/product/a-book-for-boys-and-girls/" target="_blank" class="underline hover:text-gold font-medium">Bookvault Shop</a>.</p>
+                        free standard delivery (approx. 10-19 business days total). For UK & international readers, please order via <a href="https://shop.bookvault.app/product/a-book-for-boys-and-girls/" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold font-medium">Bookvault Shop</a>.</p>
                 </div>
                 <div class="mt-8 pt-6 border-t border-slate/10">
     <h4 class="sans-label text-slate mb-6">
@@ -313,7 +347,7 @@
 
             <!-- Mobile Button Only -->
             <div class="md:hidden text-center">
-                <a href="assets/docs/bunyan-book.pdf" target="_blank"
+                <a href="assets/docs/bunyan-book.pdf" target="_blank" rel="noopener noreferrer"
                     onclick="posthog.capture('Bunyan Preview Clicked', { book: 'Bunyan - A Book for Boys and Girls', source: 'Mobile PDF Fallback' });"
                     class="inline-block bg-midnight text-white px-8 py-4 sans-label text-[10px] uppercase tracking-widest font-bold hover:bg-charcoal transition-colors duration-200">
                     Open Full Preview

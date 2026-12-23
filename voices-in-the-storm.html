@@ -34,7 +34,7 @@
     <style>
         .book-hero {
             background-color: var(--slate);
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            background-image: url('/assets/images/paper-fibers.png');
             background-blend-mode: overlay;
         }
     </style>
@@ -63,6 +63,38 @@
                 m.parentNode.insertBefore(a, m)
             })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
         sender('126597960c7056')
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "Voices in the Storm",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Benjamin Stinton"
+    },
+    {
+      "@type": "Person",
+      "name": "John Gill"
+    },
+    {
+      "@type": "Person",
+      "name": "Samuel Stennett"
+    },
+    {
+      "@type": "Person",
+      "name": "Increase Mather"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "North Pass Press"
+  },
+  "url": "https://northpass.press/voices-in-the-storm",
+  "image": "https://northpass.press/assets/images/voices-storm.png",
+  "description": "Sermons from Little Wild Street commemorating the Great Storm of 1703, gathered and freshly typeset by North Pass Press."
+}
     </script>
 </head>
 
@@ -159,7 +191,7 @@
                     <div class="flex gap-4">
                         <div class="flex flex-wrap gap-3">
                             <a href="https://stats.sender.net/forms/en52Y5/view"
-                                target="_blank"
+                                target="_blank" rel="noopener noreferrer"
                                 class="bg-gold text-midnight px-6 py-3.5 sans-label font-bold hover:bg-gold-light transition-all uppercase tracking-widest text-xs h-[48px] flex items-center shadow-md">
                                 Join Our Reader List
                             </a>
@@ -286,7 +318,7 @@
 
             <!-- Mobile Button Only -->
             <div class="md:hidden text-center">
-                <a href="" target="_blank"
+                <a href="" target="_blank" rel="noopener noreferrer"
                     onclick="posthog.capture('Voices Storm Preview Clicked', { book: 'Voices in the Storm', source: 'Mobile PDF Fallback' });"
                     class="inline-block bg-midnight text-white px-8 py-4 sans-label text-[10px] uppercase tracking-widest font-bold hover:bg-charcoal transition-colors duration-200">
                     Open Full Preview

@@ -32,7 +32,7 @@
     <style>
         .book-hero {
             background-color: var(--slate);
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            background-image: url('/assets/images/paper-fibers.png');
             background-blend-mode: overlay;
         }
     </style>
@@ -61,6 +61,40 @@
         m.parentNode.insertBefore(a, m)
       })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
       sender('126597960c7056')
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "The Storm",
+  "author": {
+    "@type": "Person",
+    "name": "Daniel Defoe"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "North Pass Press"
+  },
+  "url": "https://northpass.press/defoe",
+  "image": "https://northpass.press/assets/images/defoepng.png",
+  "description": "Daniel Defoe’s The Storm (1704): eyewitness accounts and letters from Britain’s deadliest hurricane, typeset with faithful historical care.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "15.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://buy.bookvault.app/bckTS9c9T5"
+    },
+    {
+      "@type": "Offer",
+      "price": "3.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://payhip.com/buy?link=kF4nc"
+    }
+  ]
+}
     </script>
 </head>
 
@@ -291,7 +325,7 @@
             
             <!-- Mobile Button Only -->
             <div class="md:hidden text-center">
-                <a href="assets/docs/defoe-storm.pdf" target="_blank"
+                <a href="assets/docs/defoe-storm.pdf" target="_blank" rel="noopener noreferrer"
                    onclick="posthog.capture('Defoe Preview Clicked', { book: 'Defoe - The Storm', source: 'Mobile PDF Fallback' });"
                    class="inline-block bg-midnight text-white px-8 py-4 sans-label text-[10px] uppercase tracking-widest font-bold hover:bg-charcoal transition-colors duration-200">
                     Open Full Preview
