@@ -880,3 +880,129 @@ textarea.inquiry-control {
     .inquiry-span-2 { grid-column: 1 / -1; }
     .inquiry-submit { width: auto; }
 }
+
+/* =============================================
+   SERVICES PAGE (scoped to <body class="services-page">)
+   ============================================= */
+
+/* Layout utilities this page needs, so it does not rely on the compiled tailwind.css */
+.services-page .mt-1 { margin-top: .25rem; }
+.services-page .mt-5 { margin-top: 1.25rem; }
+.services-page .mt-6 { margin-top: 1.5rem; }
+.services-page .mb-7 { margin-bottom: 1.75rem; }
+.services-page .mb-8 { margin-bottom: 2rem; }
+.services-page .pb-1 { padding-bottom: .25rem; }
+.services-page .pb-2 { padding-bottom: .5rem; }
+.services-page .py-3 { padding-top: .75rem; padding-bottom: .75rem; }
+.services-page .space-y-3 > * + * { margin-top: .75rem; }
+.services-page .space-y-4 > * + * { margin-top: 1rem; }
+.services-page .max-w-3xl { max-width: 48rem; }
+.services-page .max-w-4xl { max-width: 56rem; }
+.services-page .flex-wrap { flex-wrap: wrap; }
+.services-page .text-base { font-size: 1rem; }
+.services-page .text-slate-300 { color: #cbd5e1; }
+.services-page .rounded-sm { border-radius: 2px; }
+.services-page .border-y { border-top-width: 1px; border-bottom-width: 1px; border-style: solid none; }
+.services-page .border-midnight\/30 { border-color: rgba(16,19,26,.3); }
+.services-page .hover\:bg-slate-700:hover { background: #334155; }
+
+/* One vertical rhythm for every section */
+.services-page .sv-section { padding-top: 4rem; padding-bottom: 4rem; scroll-margin-top: 90px; }
+.services-page .sv-head { max-width: 760px; margin: 0 auto 2.5rem; text-align: center; }
+.services-page h2 { text-wrap: balance; }
+
+/* Hero: top padding clears the fixed navigation */
+.services-page .service-hero { background: var(--ivory); padding-top: 8rem; padding-bottom: 4rem; }
+.services-page .service-hero-inner { max-width: 920px; }
+.services-page .service-hero h1 { line-height: 1.12; text-wrap: balance; }
+.services-page .service-hero a { min-height: 48px; }
+
+/* Grids */
+.services-page .sv-two, .services-page .sv-three, .services-page .sv-work { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+.services-page .sv-process { gap: 2.5rem; }
+
+/* Service cards */
+.services-page .service-card { display: flex; flex-direction: column; padding: 1.5rem; }
+.services-page .service-card ul { padding-left: 1.15rem; list-style: disc; }
+.services-page .service-card li, .services-page .service-card p { line-height: 1.75; }
+.services-page .service-card li::marker, .services-page .service-kicker { color: var(--gold); }
+.services-page .service-card > p:last-child { margin-top: auto; padding-top: 1rem; border-top: 1px solid #ece8e0; }
+
+/* Deliverables */
+.services-page .service-deliverable { max-width: 320px; margin: 0 auto; }
+.services-page .service-deliverable-number { display: block; margin-bottom: .5rem; color: var(--gold); font: 600 .65rem 'Inter', sans-serif; letter-spacing: .16em; }
+
+/* Selected work */
+.services-page .sv-work { max-width: 960px; margin: 0 auto; }
+.services-page .service-work-card { display: flex; flex-direction: column; min-width: 0; padding: 1.15rem; background: #fff; border: 1px solid #e8e4dc; }
+.services-page .service-work-image { display: flex; align-items: center; justify-content: center; height: 230px; margin-bottom: 1rem; padding: 1rem; background: var(--warm-white); }
+.services-page .service-work-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.services-page .service-work-card a { text-underline-offset: 4px; }
+.services-page .service-work-card a:hover { color: var(--gold); }
+
+/* Pricing */
+.services-page .service-pricing { align-self: start; padding: 1.5rem; background: #fff; border: 1px solid #e8e4dc; }
+.services-page .service-pricing strong { white-space: nowrap; font-weight: 600; }
+
+/* FAQ accordion */
+.services-page .service-details details { padding: 1.1rem 0; border-bottom: 1px solid #e8e4dc; }
+.services-page .service-details details:first-child { border-top: 1px solid #e8e4dc; }
+.services-page .service-details summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; cursor: pointer; }
+.services-page .service-details summary::-webkit-details-marker { display: none; }
+.services-page .service-details summary::after { content: '+'; color: var(--gold); font: 1.25rem 'Inter', sans-serif; }
+.services-page .service-details details[open] summary::after { content: '\2212'; }
+
+/* Inquiry form refinements */
+.services-page .inquiry-card { border-color: #e4ded2; border-radius: 3px; box-shadow: 0 8px 30px rgba(16,19,26,.055); }
+.services-page .inquiry-card-header { background: #f4f1ea; border-bottom-color: #e5dfd3; }
+.services-page .inquiry-form { gap: 1.6rem; }
+.services-page .inquiry-control { min-height: 48px; border-color: #d8d2c7; border-radius: 2px; font-family: 'Inter', sans-serif; }
+.services-page .inquiry-control:focus { border-color: #a88b55; }
+.services-page textarea.inquiry-control { min-height: 120px; line-height: 1.65; }
+.services-page .inquiry-actions { padding-top: 1.5rem; border-top-color: #e5dfd3; }
+.services-page .inquiry-submit { min-height: 49px; border-radius: 2px; letter-spacing: .15em; }
+.services-page .inquiry-submit:hover { background: #8e754c; }
+.services-page .inquiry-fineprint { max-width: 620px; color: #777b83; }
+
+@media (min-width: 640px) {
+    .services-page .sm\:flex-row { flex-direction: row; }
+    .services-page .sv-three, .services-page .sv-work { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .services-page .service-card, .services-page .service-pricing { padding: 2.25rem; }
+}
+@media (min-width: 768px) {
+    .services-page .md\:text-lg { font-size: 1.125rem; }
+    .services-page .md\:text-5xl { font-size: 3rem; }
+    .services-page .sv-section { padding-top: 5rem; padding-bottom: 5rem; }
+}
+@media (min-width: 1024px) {
+    .services-page .sv-two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .services-page .service-hero { padding-top: 12rem; padding-bottom: 5rem; }
+}
+
+/* FAQ: clearer answers and a gentle open/close */
+.services-page .service-details { interpolate-size: allow-keywords; }
+.services-page .service-details summary { padding: .25rem 0; }
+.services-page .service-details details p {
+    margin: 1rem 0 .5rem;
+    padding: .15rem 0 .15rem 1.25rem;
+    border-left: 2px solid var(--gold);
+    max-width: 44rem;
+    line-height: 1.9;
+}
+.services-page .service-details details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height .35s ease, opacity .35s ease, content-visibility .35s allow-discrete;
+}
+.services-page .service-details details[open]::details-content { height: auto; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .services-page .service-details details::details-content { transition: none; }
+}
+
+/* Before-and-after sample */
+.services-page .sv-compare { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+.services-page .sv-compare img { display: block; width: 100%; height: auto; border: 1px solid #e8e4dc; }
+.services-page .sv-compare figcaption { margin-top: .75rem; text-align: center; font-size: .8rem; color: #596171; }
+@media (min-width: 640px) { .services-page .sv-compare { grid-template-columns: repeat(2, minmax(0,1fr)); } }
