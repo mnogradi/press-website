@@ -183,6 +183,47 @@
         </div>
     </section>
 
+    <!-- Layout Sample -->
+    <section id="preview" class="py-20 px-6 bg-white border-b border-ivory">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="sans-label text-slate">Look Inside</span>
+                <h2 class="serif-heading text-3xl mt-2 mb-4">Galatians: A Layout Sample</h2>
+                <p class="text-slate-600 font-light leading-relaxed">
+                    These are working pages from the first volume, set in a single column, with each verse under its own heading and its reference at the top of the page. The layout is not final, and we would like to hear from the people who will use it.
+                </p>
+            </div>
+
+            <!-- Mobile Button Only -->
+            <div class="md:hidden text-center">
+                <a href="assets/docs/gill-galatians-sample.pdf" target="_blank" rel="noopener noreferrer"
+                    onclick="posthog.capture('Gill Preview Clicked', { book: 'Gill - Galatians', source: 'Mobile PDF Fallback' });"
+                    class="inline-block bg-midnight text-white px-8 py-4 sans-label text-[10px] uppercase tracking-widest font-bold hover:bg-charcoal transition-colors duration-200">
+                    Open the Sample
+                </a>
+            </div>
+
+            <!-- Desktop Card + iframe -->
+            <div class="hidden md:block bg-warm-white p-4 border border-ivory shadow-card rounded-xl overflow-hidden">
+                <iframe src="assets/docs/gill-galatians-sample.pdf" width="100%" class="h-[600px]" style="border:none;"
+                    title="Galatians layout sample"></iframe>
+            </div>
+
+            <div class="text-center mt-12">
+                <h3 class="serif-heading text-xl text-midnight mb-2">What Would You Change?</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Is the type comfortable? Is it easy to find a verse? A sentence or two is plenty.
+                </p>
+                <a href="mailto:contact@northpass.press?subject=Galatians%20layout%20feedback&amp;body=1.%20Is%20the%20type%20comfortable%20to%20read%20for%20a%20long%20stretch%3F%20Would%20you%20want%20it%20larger%20or%20smaller%3F%0D%0A%0D%0A2.%20Is%20it%20easy%20to%20find%20a%20verse%3F%0D%0A%0D%0A3.%20Would%20you%20rather%20have%20paperback%20or%20hardcover%3F%0D%0A%0D%0A4.%20What%20would%20you%20change%3F%0D%0A%0D%0A"
+                    onclick="posthog.capture('Gill Feedback Clicked', { book: 'Gill - Galatians', source: 'Layout Sample' });"
+                    class="inline-block bg-midnight text-white px-8 py-4 sans-label text-[10px] uppercase tracking-widest font-bold hover:bg-charcoal transition-colors duration-200">
+                    Send Feedback
+                </a>
+                <p class="text-xs text-slate-500 mt-4">Or write to contact@northpass.press</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Section 3: Publication Roadmap -->
     <section class="py-24 px-6 bg-[#EDE8DF] border-b border-ivory">
         <div class="max-w-3xl mx-auto">

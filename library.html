@@ -147,6 +147,35 @@
 
             <div id="resources-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-6 transition-all duration-500">
 
+                <!-- The Celestial Railroad - Nathaniel Hawthorne -->
+                <div
+                    class="resource-item group bg-white border border-slate-100 shadow-sm hover:border-slate-200 hover:shadow-md transition-all duration-300 p-8 flex flex-col">
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="sans-label text-[10px] text-gold font-bold uppercase tracking-widest">Allegory</span>
+                        <span class="sans-label text-[9px] text-slate-400 font-bold uppercase tracking-widest">PDF
+                            Edition</span>
+                    </div>
+
+                    <h3 class="serif-heading text-2xl mb-4 group-hover:text-[#C4A47C] transition-colors">The Celestial Railroad</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8 font-light">
+                        By Nathaniel Hawthorne (1804&#8211;1864)<br>
+                        <br>What if a railroad ran to the Celestial City? Hawthorne&rsquo;s 1843 satire puts Bunyan&rsquo;s pilgrims on a train, with their burdens in the baggage car. Complete and unabridged, with notes that point back to <em>The Pilgrim&rsquo;s Progress</em>.
+                    </p>
+
+                    <div class="mt-auto pt-6 border-t border-slate-50">
+                        <a href="assets/docs/hawthorne-celestial-railroad.pdf" download
+                            onclick="posthog.capture('Celestial Railroad Download Clicked', { book: 'The Celestial Railroad', format: 'PDF' }); if(typeof gtag === 'function') gtag('event', 'download', {'event_category': 'PDF', 'event_label': 'Celestial Railroad'}); "
+                            class="inline-flex items-center gap-3 bg-midnight text-white px-6 py-3 sans-label text-[11px] uppercase tracking-widest font-bold hover:bg-gold transition-colors duration-300 w-full justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            Download PDF
+                        </a>
+                    </div>
+                </div>
+
                 <!-- Resource 1: Stinton Catechism -->
                 <div
                     class="resource-item group bg-white border border-slate-100 shadow-sm hover:border-slate-200 hover:shadow-md transition-all duration-300 p-8 flex flex-col">
