@@ -38,7 +38,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Inter:wght@300;400;600&display=swap"
         rel="stylesheet">
-    <link href="/assets/css/main.css?v=1.2" rel="stylesheet">
+    <link href="/assets/css/main.css?v=1.7" rel="stylesheet">
     <style>
         .carousel-container {
             position: relative;
@@ -473,11 +473,48 @@
                     We are looking for a few readers for our upcoming editions, beginning with Defoe’s <em>Religious Courtship</em>. We send you a free ebook before release. In return, we ask for an honest review, favorable or not, and a note of any misprints you find.
                 </p>
             </div>
-            <a href="mailto:contact@northpass.press?subject=Advance%20reader&amp;body=I%20would%20like%20to%20be%20an%20advance%20reader.%0D%0A%0D%0A1.%20What%20do%20you%20like%20to%20read%20%28theology%2C%20history%2C%20fiction%2C%20poetry%2C%20children%27s%20books%29%3F%0D%0A%0D%0A2.%20Which%20file%20do%20you%20prefer%2C%20EPUB%20or%20PDF%3F%0D%0A%0D%0A3.%20Where%20could%20you%20post%20a%20review%20%28Payhip%2C%20Goodreads%2C%20a%20blog%2C%20elsewhere%29%3F%0D%0A%0D%0A"
-                onclick="posthog.capture('email_link_clicked', { source: 'Advance Readers' });"
+            <button type="button" id="advance-toggle" aria-expanded="false" aria-controls="advance-form-card"
                 class="shrink-0 inline-flex items-center gap-3 bg-midnight text-white px-7 py-3.5 sans-label text-[11px] uppercase tracking-widest font-semibold hover:bg-gold hover:text-midnight transition-colors duration-200">
                 Ask to Read &rarr;
-            </a>
+            </button>
+        </div>
+        <div id="advance-form-card" class="inquiry-card max-w-5xl mx-auto mt-6" hidden>
+            <form id="advance-form" class="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="fb8552d7-81ab-47f2-b697-dc8358257ef3">
+                <input type="hidden" name="subject" value="Advance Reader Request — North Pass Press">
+                <input type="hidden" name="from_name" value="North Pass Press Advance Readers">
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+                <div class="inquiry-grid">
+                    <div>
+                        <label for="advance-name" class="inquiry-label">Name <span class="text-gold">*</span></label>
+                        <input id="advance-name" name="name" type="text" autocomplete="name" required class="inquiry-control">
+                    </div>
+                    <div>
+                        <label for="advance-email" class="inquiry-label">Email address <span class="text-gold">*</span></label>
+                        <input id="advance-email" name="email" type="email" autocomplete="email" required class="inquiry-control">
+                    </div>
+                    <div>
+                        <label for="advance-file" class="inquiry-label">Which file do you prefer?</label>
+                        <select id="advance-file" name="Preferred File" class="inquiry-control">
+                            <option>EPUB</option>
+                            <option>PDF</option>
+                            <option>Either one</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="advance-review" class="inquiry-label">Where could you post a review? <span class="inquiry-optional">(optional)</span></label>
+                        <input id="advance-review" name="Review Place" type="text" class="inquiry-control" placeholder="Payhip, Goodreads, a blog, elsewhere">
+                    </div>
+                    <div class="inquiry-span-2">
+                        <label for="advance-likes" class="inquiry-label">What do you like to read? <span class="inquiry-optional">(optional)</span></label>
+                        <textarea id="advance-likes" name="Likes to Read" rows="3" class="inquiry-control" placeholder="Theology, history, fiction, poetry, children’s books"></textarea>
+                    </div>
+                </div>
+                <div class="inquiry-actions">
+                    <div id="advance-status" class="inquiry-status" role="status" aria-live="polite" hidden></div>
+                    <button id="advance-submit" type="submit" class="inquiry-submit sans-label">Send Request</button>
+                </div>
+            </form>
         </div>
         <p class="text-xs text-slate-500 mt-4 text-center">Or write to contact@northpass.press</p>
     </section>
@@ -560,6 +597,57 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // Advance reader form: opened by the "Ask to Read" button, sent without leaving the page
+        (function () {
+            const toggle = document.getElementById('advance-toggle');
+            const card = document.getElementById('advance-form-card');
+            const form = document.getElementById('advance-form');
+            const submitButton = document.getElementById('advance-submit');
+            const statusBox = document.getElementById('advance-status');
+
+            function track(name) {
+                if (window.posthog && window.posthog.capture) window.posthog.capture(name, { source: 'Advance Readers' });
+            }
+
+            toggle.addEventListener('click', function () {
+                card.hidden = !card.hidden;
+                toggle.setAttribute('aria-expanded', String(!card.hidden));
+                if (!card.hidden) {
+                    document.getElementById('advance-name').focus();
+                    track('advance_form_opened');
+                }
+            });
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                submitButton.disabled = true;
+                statusBox.className = 'inquiry-status is-pending';
+                statusBox.textContent = 'Sending…';
+                statusBox.hidden = false;
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    const result = await response.json();
+                    if (!response.ok || !result.success) throw new Error('The form could not be sent.');
+                    form.reset();
+                    statusBox.className = 'inquiry-status is-success';
+                    statusBox.textContent = 'Thank you. Your request has been sent, and we will write to you by email.';
+                    track('advance_form_sent');
+                } catch (error) {
+                    statusBox.className = 'inquiry-status is-error';
+                    statusBox.textContent = 'We could not send your request just now. Please try again, or email contact@northpass.press.';
+                } finally {
+                    submitButton.disabled = false;
+                }
+            });
+        })();
+    </script>
 
     <script src="/assets/js/main.js?v=1.1"></script>
 
