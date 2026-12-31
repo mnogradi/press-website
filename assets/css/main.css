@@ -1006,3 +1006,8 @@ textarea.inquiry-control {
 .services-page .sv-compare img { display: block; width: 100%; height: auto; border: 1px solid #e8e4dc; }
 .services-page .sv-compare figcaption { margin-top: .75rem; text-align: center; font-size: .8rem; color: #596171; }
 @media (min-width: 640px) { .services-page .sv-compare { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+/* Selected work: show whole interior pages */
+.services-page .service-work-image { height: auto; padding: 1.25rem; }
+.services-page .service-work-image img { width: 100%; max-width: 300px; height: auto; max-height: none; box-shadow: 0 4px 16px rgba(16,19,26,.12); }
+.services-page .mt-3 { margin-top: .75rem; }
